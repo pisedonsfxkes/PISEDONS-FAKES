@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PISEDON'S FAKES</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 20px; }
+h2 { font-size: 28px; margin-bottom: 5px; font-weight: bold; }
+.disclaimer { font-weight: bold; margin-bottom: 20px; font-size: 16px; color: red; }
+.item { margin-bottom: 15px; padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+label { display: block; margin: 5px 0 2px; }
+select, input { width: 100%; padding: 5px; margin-bottom: 5px; }
+button { padding: 10px 15px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<h2>PISEDON'S FAKES</h2>
+<p class="disclaimer">DISCLAIMER - RESULTS DO NOT ALWAYS COME OUT AS PLANNED. PICTURE QUALITY DETERMINES THE QUALITY OF THE RESULT. NO FREE RE GENS</p>
+
+<form action="https://formspree.io/f/xyzvkekl" method="POST">
+<div id="order-items"></div>
+<button type="submit">Submit Order</button>
+</form>
+
+<script>
+// ====== SERVICES & OPTIONS ======
+const services = {
+"BLOWJOBS": ["WHIP OUT BBC X STROKING BJ", "WHIP OUT BBC X DICK SLAP", "BBC CHEEK BULDGE"],
+"CUMSHOTS": ["HUGE CUM BUKKAKE", "BUKKAKE CLIPS", "CUM IN MOUTH CUT"],
+"HANDJOBS": ["DOUBLE BBC HANDJOB", "BBC MEASURE FOREARM", "HANDJOB CUM IN YOUR FACE"],
+"FOOTJOBS": ["SHOW FEET BLACK STKINGS", "FOOTJOB V2 CUMSHOT", "PERFECT FOOTJOB"],
+"TITFUCK": ["FUCK TITS", "TITFUCK CUMSHOT", "FUCK TITS X CUMSLUT V3"],
+"PENETRATION": ["FRONT VIEW DOGGY 2", "FRONT VIEW PRONE BBC", "ANAL CUT DOGGY"],
+"TWERK_X_DANCE": ["REGULAR TWERK V7", "DROP & TWERK", "PHUOT HON TIKTOK DANCE"],
+"UNDRESS": ["UNDRESS V4", "JIGGLE TITS WALK", "TITTY DROP V2"],
+"OTHER": ["DROOL AHEAGO", "COCK SHOCK", "GET ON KNEES V2"],
+"EXTRAS": ["EXTRA OPTION 1", "EXTRA OPTION 2", "EXTRA OPTION 3"]
+};
+
+// ====== ADD ITEM FUNCTION WITH UNIQUE NAMES ======
+function addItem(index) {
+const container = document.getElementById("order-items");
+
+const itemDiv = document.createElement("div");
+itemDiv.className = "item";
+
+// Service dropdown
+const serviceLabel = document.createElement("label");
+serviceLabel.innerText = "Select Service:";
+const serviceSelect = document.createElement("select");
+serviceSelect.name = "service_" + index;
+serviceSelect.innerHTML = "<option value=''>--Select Service--</option>";
+for (let s in services) {
+  const opt = document.createElement("option");
+  opt.value = s;
+  opt.text = s;
+  serviceSelect.add(opt);
+}
+itemDiv.appendChild(serviceLabel);
+itemDiv.appendChild(serviceSelect);
+
+// Option dropdown
+const optionLabel = document.createElement("label");
+optionLabel.innerText = "Select Option:";
+const optionSelect = document.createElement("select");
+optionSelect.name = "option_" + index;
+optionSelect.innerHTML = "<option value=''>--Select Option--</option>";
+optionSelect.disabled = true;
+itemDiv.appendChild(optionLabel);
+itemDiv.appendChild(optionSelect);
+
+// Quantity input
+const qtyLabel = document.createElement("label");
+qtyLabel.innerText = "Quantity:";
+const qtyInput = document.createElement("input");
+qtyInput.type = "number";
+qtyInput.min = 1;
+qtyInput.placeholder = "Enter quantity";
+qtyInput.name = "quantity_" + index;
+qtyInput.style.display = "none";
+itemDiv.appendChild(qtyLabel);
+itemDiv.appendChild(qtyInput);
+
+// Seconds input
+const secLabel = document.createElement("label");
+secLabel.innerText = "Seconds:";
+const secInput = document.createElement("input");
+secInput.type = "text";
+secInput.placeholder = "Enter seconds";
+secInput.name = "seconds_" + index;
+secInput.style.display = "none";
+itemDiv.appendChild(secLabel);
+itemDiv.appendChild(secInput);
+
+// Event: service change
+serviceSelect.addEventListener("change", function() {
+  optionSelect.innerHTML = "<option value=''>--Select Option--</option>";
+  if(this.value) {
+    services[this.value].forEach(optName => {
+      const opt = document.createElement("option");
+      opt.value = optName;
+      opt.text = optName;
+      optionSelect.add(opt);
+    });
+    optionSelect.disabled = false;
+
+    // Set background color
+    switch(this.value) {
+      case "BLOWJOBS": itemDiv.style.backgroundColor = "#FF0000"; itemDiv.style.color = "white"; break;
+      case "CUMSHOTS": itemDiv.style.backgroundColor = "#FFFFFF"; itemDiv.style.color = "black"; break;
+      case "HANDJOBS": itemDiv.style.backgroundColor = "#0000FF"; itemDiv.style.color = "white"; break;
+      case "FOOTJOBS": itemDiv.style.backgroundColor = "#800080"; itemDiv.style.color = "white"; break;
+      case "TITFUCK": itemDiv.style.backgroundColor = "#FFC0CB"; itemDiv.style.color = "black"; break;
+      case "PENETRATION": itemDiv.style.backgroundColor = "#FFA500"; itemDiv.style.color = "black"; break;
+      case "TWERK_X_DANCE": itemDiv.style.backgroundColor = "#FFFF00"; itemDiv.style.color = "black"; break;
+      case "UNDRESS": itemDiv.style.backgroundColor = "#90EE90"; itemDiv.style.color = "black"; break;
+      case "OTHER": itemDiv.style.backgroundColor = "#008080"; itemDiv.style.color = "white"; break;
+      case "EXTRAS": itemDiv.style.backgroundColor = "#000000"; itemDiv.style.color = "white"; break;
+      default: itemDiv.style.backgroundColor = "white"; itemDiv.style.color = "black";
+    }
+  } else {
+    optionSelect.disabled = true;
+    qtyInput.style.display = "none";
+    secInput.style.display = "none";
+    itemDiv.style.backgroundColor = "white";
+    itemDiv.style.color = "black";
+  }
+});
+
+// Event: option change
+optionSelect.addEventListener("change", function() {
+  if(this.value) {
+    qtyInput.style.display = "block";
+    secInput.style.display = "block";
+  } else {
+    qtyInput.style.display = "none";
+    secInput.style.display = "none";
+  }
+});
+
+container.appendChild(itemDiv);
+}
+
+// ====== PRELOAD 500 ITEMS ======
+for(let i=1; i<=500; i++){
+  addItem(i);
+}
+</script>
+</body>
+</html>
